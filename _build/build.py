@@ -19,6 +19,7 @@ EMAIL = "hello@frondworks.com"
 TODAY = datetime.date.today().isoformat()
 products = json.load(open(os.path.join(ROOT, "_build", "products.json")))
 guides = json.load(open(os.path.join(ROOT, "_build", "guides.json")))
+shop_items = json.load(open(os.path.join(ROOT, "_build", "shop.json")))
 e = html.escape
 
 TOGETHER_ALT = "Preview pages from the Money Planner, the Bill Audit, and the Goal-Setting Kit, shown side by side"
@@ -138,6 +139,32 @@ def price(p):
     if is_free(p):
         return "Free"
     return "$" + (p["price"][:-3] if p["price"].endswith(".00") else p["price"])
+
+def shop_price(item):
+    return money(item["price"])
+
+def shop_card(item):
+    name = e(item["name"])
+    heading = ('<a href="' + e(item["page"]) + '">' + name + '</a>') if item.get("page") else name
+    actions = (
+        '          <a class="btn" href="' + e(item["buy_url"]) + '">Buy on Payhip'
+        '<span class="sr">, ' + name + '</span></a>'
+    )
+    if item.get("page"):
+        actions += (
+            '\n          <a class="btn ghost" href="' + e(item["page"]) + '">Details'
+            '<span class="sr">, ' + name + '</span></a>'
+        )
+    return (
+        '      <li class="shop-item">\n'
+        '        <h3>' + heading + '</h3>\n'
+        '        <p class="price">' + shop_price(item) + '</p>\n'
+        '        <div class="actions">\n'
+        + actions + '\n'
+        '        </div>\n'
+        '      </li>'
+    )
+
 
 def buy_label(p):
     return "Get it free" if is_free(p) else "Buy on Payhip"
@@ -305,6 +332,7 @@ def build_home():
       </details>''' for q, a in FAQ)
     cards = "\n".join(card(p, i) for i, p in enumerate(singles()))
     featured = "\n".join(feature(p) for p in bundles())
+    shop_cards = "\n".join(shop_card(item) for item in shop_items)
     home_guides = "\n".join(
         "        <li>\n"
         f'          <h3><a href="/guides/{g["slug"]}/">{e(g["h1"])}</a></h3>\n'
@@ -318,6 +346,16 @@ def build_home():
       <h1>Practical printables and spreadsheets for money, planning, and goals.</h1>
       <p class="lede">Digital downloads for Excel, Google Sheets, and home printing. Buy on Payhip and download right away.</p>
       <p><a class="btn" href="#products">See the products</a> <a class="btn ghost" href="{SHOP}">Visit the full shop</a></p>
+    </div>
+  </section>
+
+  <section id="shop" class="section alt" aria-labelledby="shop-h">
+    <div class="wrap">
+      <h2 id="shop-h">Shop</h2>
+      <p>Printable Christmas games and the 2027 planner collection, for instant download on Payhip.</p>
+      <ul class="shop-list">
+{shop_cards}
+      </ul>
     </div>
   </section>
 

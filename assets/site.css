@@ -112,3 +112,13 @@ input:focus,textarea:focus{border-color:var(--brand)}
   .features{grid-template-columns:1fr 1fr;align-items:stretch}
 }
 #contact-turnstile{margin:1rem 0}
+
+.shop-list{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:1fr}
+.shop-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;display:flex;flex-direction:column}
+.shop-item h3{margin:0 0 .35rem;font-size:1.1rem}
+.shop-item h3 a{color:var(--ink);text-decoration:none}
+.shop-item h3 a:hover{text-decoration:underline}
+.shop-item .price{margin:0 0 .6rem}
+.shop-item .actions{margin-top:auto}
+@media (min-width:600px){.shop-list{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.shop-list{grid-template-columns:repeat(3,1fr)}}
