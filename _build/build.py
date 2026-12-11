@@ -155,9 +155,26 @@ def shop_card(item):
             '\n          <a class="btn ghost" href="' + e(item["page"]) + '">Details'
             '<span class="sr">, ' + name + '</span></a>'
         )
+    extra = ""
+    if item.get("image"):
+        img = e(item["image"])
+        w, h = dims("shop", img, 1200)
+        w6, _ = dims("shop", img, 600)
+        alt = e(item.get("image_alt") or ("Cover of the " + item["name"]))
+        extra += (
+            '        <a class="shop-img" href="' + e(item["buy_url"]) + '" tabindex="-1" aria-hidden="true">'
+            '<picture><source type="image/webp" srcset="/img/shop/' + img + '-600.webp ' + str(w6) + 'w, /img/shop/' + img + '-1200.webp ' + str(w) + 'w" '
+            'sizes="(min-width: 900px) 360px, (min-width: 600px) 45vw, 92vw">'
+            '<img src="/img/shop/' + img + '-1200.jpg" alt="' + alt + '" width="' + str(w) + '" height="' + str(h) + '" loading="lazy" decoding="async"></picture></a>\n'
+        )
+    desc = ""
+    if item.get("description"):
+        desc = '        <p class="shop-desc">' + e(item["description"]) + '</p>\n'
     return (
         '      <li class="shop-item">\n'
+        + extra +
         '        <h3>' + heading + '</h3>\n'
+        + desc +
         '        <p class="price">' + shop_price(item) + '</p>\n'
         '        <div class="actions">\n'
         + actions + '\n'
